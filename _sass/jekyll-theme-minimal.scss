@@ -122,7 +122,7 @@ hr {
   max-width: 1080px;
   margin: 0 auto;
   padding: 0 40px;
-  height: 68px;
+  height: 76px;
   display: flex;
   align-items: center;
   gap: 2rem;
@@ -131,7 +131,7 @@ hr {
 .name {
   color: var(--text);
   font-family: $font-serif;
-  font-size: 1.55rem;
+  font-size: 1.8rem;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -144,7 +144,7 @@ hr {
   margin-left: auto;
   height: 100%;
   font-family: $font-sans;
-  font-size: .875rem;
+  font-size: 1rem;
 }
 
 .site-nav a {
@@ -213,10 +213,10 @@ hr {
   min-width: 0;
 }
 
-@media (min-width: 861px) and (min-height: 640px) {
+@media (min-width: 1001px) and (min-height: 640px) {
   .sidebar {
     position: sticky;
-    top: 124px;
+    top: 132px;
   }
 }
 
@@ -327,7 +327,7 @@ th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(-
 // Tablet and phone
 // ------------------------------------------------------------
 
-@media (max-width: 860px) {
+@media (max-width: 1000px) {
   body { font-size: 1.15rem; }
 
   .topbar { position: static; }

@@ -3,19 +3,15 @@ layout: default
 title: Extras
 ---
 
-[CV](/assets/CV_Feb2024.pdf) <span style="margin-right: 20px;"></span> [Research](/research.md/) <span style="margin-right: 20px;"></span> [Conferences & Workshops](/conferences.md/) <span style="margin-right: 20px;"></span> [Teaching](/teaching.md/)<span style="margin-right: 20px;"></span> [Extras](/extras.md/)
-
-<hr class="nav-separator">
-
-#  Opinion Editorials
+## Opinion Editorials
 
 <a href="https://www.telegraphindia.com/opinion/when-ai-is-anglophone-can-chatgpt-generate-arguments-in-hindi-or-bengali-with-the-same-clarity-prnt/cid/2109430" target="_blank" rel="noopener noreferrer">
   When AI is Anglophone
 </a><br>
-<span style="font-size: 0.85em; font-style: italic; font-weight: 300">The Telegraph, June 24, 2025</span>
+<span class="meta">The Telegraph, June 24, 2025</span>
 
 
-# Art & Illustrations
+## Art & Illustrations
 
 An alter ego who trades keystrokes for brushstrokes.<br>
 Feel free to explore my artwork here:

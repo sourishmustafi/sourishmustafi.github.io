@@ -1,6 +1,21 @@
 title: Sourish Mustafi
+tagline: PhD Scholar, Department of Economics, Shiv Nadar University
+description: Sourish Mustafi, PhD scholar in development economics at Shiv Nadar University, India.
 logo: /assets/img/academic2.jpeg
-description: About
 show_downloads: false
-google_analytics:
 theme: jekyll-theme-minimal
+
+# Sidebar menu. Edit, reorder or add links here; every page picks them up.
+nav:
+  - title: About
+    url: /
+  - title: Research
+    url: /research.html
+  - title: Conferences & Workshops
+    url: /conferences.html
+  - title: Teaching
+    url: /teaching.html
+  - title: Extras
+    url: /extras.html
+  - title: CV
+    url: /assets/Sourish_CVJan2026.pdf

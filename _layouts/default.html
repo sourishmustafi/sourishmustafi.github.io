@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="YoXCx-zWXiGD2VA6qcA9UzBd7V4mVzhbm0sieZEf2TQ" />
-  <meta name="color-scheme" content="light dark">
 
   <!-- Apply the saved theme before the page paints, so there is no flash -->
   <script>
@@ -25,44 +24,42 @@
   <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
 </head>
 <body>
-  <div class="wrapper">
 
-    <header class="sidebar">
-      {% if site.logo %}
-        <a href="{{ '/' | relative_url }}" class="portrait-link">
-          <img class="portrait" src="{{ site.logo | relative_url }}" alt="Photo of {{ site.title }}">
-        </a>
-      {% endif %}
-
-      <div class="identity">
-        <a class="name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-        {% if site.tagline %}<p class="tagline">{{ site.tagline }}</p>{% endif %}
-      </div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
 
       <nav class="site-nav" aria-label="Main">
         {% for item in site.nav %}
-          {% assign item_url = item.url | relative_url %}
-          <a href="{{ item_url }}"
+          <a href="{{ item.url | relative_url }}"
              {% if page.url == item.url %}class="active" aria-current="page"{% endif %}
              {% if item.url contains '.pdf' %}target="_blank" rel="noopener"{% endif %}>{{ item.title }}</a>
         {% endfor %}
       </nav>
 
-      <div class="sidebar-tools">
-      <div class="social">
-        <a href="https://github.com/sourishmustafi" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/sourish-mustafi/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-        <a href="https://x.com/sourish" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-        <a href="mailto:sm138@snu.edu.in" aria-label="Email" title="Email"><i class="fa-regular fa-envelope"></i></a>
-      </div>
-
       <div class="theme-switch" role="group" aria-label="Colour theme">
-        <button type="button" data-theme-choice="light" aria-label="Light theme" title="Light"><i class="fa-regular fa-sun"></i></button>
-        <button type="button" data-theme-choice="system" aria-label="Match system theme" title="System"><i class="fa-solid fa-desktop"></i></button>
-        <button type="button" data-theme-choice="dark" aria-label="Dark theme" title="Dark"><i class="fa-regular fa-moon"></i></button>
+        <button type="button" data-theme-choice="light" title="Light"><i class="fa-regular fa-sun" aria-hidden="true"></i><span class="sr-only">Light</span></button>
+        <button type="button" data-theme-choice="dark" title="Dark"><i class="fa-regular fa-moon" aria-hidden="true"></i><span class="sr-only">Dark</span></button>
+        <button type="button" data-theme-choice="system" title="Auto (follow device setting)"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span class="sr-only">Auto</span></button>
       </div>
+    </div>
+  </header>
+
+  <div class="wrapper">
+    <aside class="sidebar">
+      {% if site.logo %}
+        <img class="portrait" src="{{ site.logo | relative_url }}" alt="Photo of {{ site.title }}">
+      {% endif %}
+      <div class="sidebar-text">
+        {% if site.tagline %}<p class="tagline">{{ site.tagline }}</p>{% endif %}
+        <div class="social">
+          <a href="https://github.com/sourishmustafi" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/sourish-mustafi/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://x.com/sourish" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="mailto:sm138@snu.edu.in" aria-label="Email" title="Email"><i class="fa-regular fa-envelope"></i></a>
+        </div>
       </div>
-    </header>
+    </aside>
 
     <main class="content">
       {{ content }}
@@ -71,7 +68,6 @@
         &copy; {{ site.time | date: '%Y' }} {{ site.title }}
       </footer>
     </main>
-
   </div>
 
   <script>
@@ -79,30 +75,38 @@
       var root = document.documentElement;
       var buttons = document.querySelectorAll('[data-theme-choice]');
 
-      function current() {
-        return root.getAttribute('data-theme') || 'system';
-      }
       function mark() {
-        var c = current();
-        buttons.forEach(function (b) {
+        var c = root.getAttribute('data-theme') || 'system';
+        for (var i = 0; i < buttons.length; i++) {
+          var b = buttons[i];
           b.setAttribute('aria-pressed', b.getAttribute('data-theme-choice') === c ? 'true' : 'false');
-        });
+        }
       }
+
       function apply(choice) {
-        if (choice === 'system') {
-          root.removeAttribute('data-theme');
-          try { localStorage.removeItem('theme'); } catch (e) {}
-        } else {
+        if (choice === 'light' || choice === 'dark') {
           root.setAttribute('data-theme', choice);
           try { localStorage.setItem('theme', choice); } catch (e) {}
+        } else {
+          root.removeAttribute('data-theme');
+          try { localStorage.removeItem('theme'); } catch (e) {}
         }
         mark();
       }
 
-      buttons.forEach(function (b) {
-        b.addEventListener('click', function () { apply(b.getAttribute('data-theme-choice')); });
-      });
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].addEventListener('click', function () {
+          apply(this.getAttribute('data-theme-choice'));
+        });
+      }
       mark();
+
+      // On narrow screens the tab row scrolls; bring the current tab into view
+      var nav = document.querySelector('.site-nav');
+      var active = nav && nav.querySelector('.active');
+      if (active && nav.scrollWidth > nav.clientWidth) {
+        nav.scrollLeft = active.offsetLeft - nav.offsetLeft - 20;
+      }
     })();
   </script>
 </body>

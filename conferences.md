@@ -7,7 +7,9 @@ title: Conferences & Workshops
 
 ### 2026
 — Winter School 2026, Delhi School of Economics, Delhi, IN
+
 — 20th EfD Annual Meeting, IIM Kozhikode, Kerala, IN
+
 — XXXVth Annual Conference on Contemporary Issues in Development Economics, Jadavpur Univeristy, Kolkata, IN
 
 ### 2025
